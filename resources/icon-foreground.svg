@@ -7,8 +7,8 @@
     </linearGradient>
   </defs>
   <g transform="translate(216 216)">
-    <rect x="-86" y="-86" width="172" height="172" rx="14" fill="rgba(8,127,91,0.35)" stroke="url(#g)" stroke-width="8"/>
-    <rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="rgba(8,127,91,0.35)" stroke="url(#g)" stroke-width="8"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="14" fill="#087F5B" fill-opacity="0.35" stroke="url(#g)" stroke-width="8"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="#087F5B" fill-opacity="0.35" stroke="url(#g)" stroke-width="8"/>
     <circle r="54" fill="#080D0C" stroke="url(#g)" stroke-width="7"/>
     <path d="M9,-30 A32,32 0 1,0 9,30 A24,24 0 1,1 9,-30 Z" fill="url(#g)"/>
     <circle cx="17" cy="-1" r="6" fill="#f4d87a"/>

@@ -19,8 +19,8 @@
   <circle cx="256" cy="256" r="210" fill="url(#glow)"/>
   <circle cx="256" cy="256" r="186" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="4"/>
   <g transform="translate(256 256)">
-    <rect x="-112" y="-112" width="224" height="224" rx="18" fill="rgba(8,127,91,0.22)" stroke="url(#gold)" stroke-width="10"/>
-    <rect x="-112" y="-112" width="224" height="224" rx="18" transform="rotate(45)" fill="rgba(8,127,91,0.22)" stroke="url(#gold)" stroke-width="10"/>
+    <rect x="-112" y="-112" width="224" height="224" rx="18" fill="#087F5B" fill-opacity="0.24" stroke="url(#gold)" stroke-width="10"/>
+    <rect x="-112" y="-112" width="224" height="224" rx="18" transform="rotate(45)" fill="#087F5B" fill-opacity="0.24" stroke="url(#gold)" stroke-width="10"/>
     <circle r="72" fill="#080D0C" stroke="url(#gold)" stroke-width="8"/>
     <path d="M12,-40 A42,42 0 1,0 12,40 A32,32 0 1,1 12,-40 Z" fill="url(#gold)"/>
     <circle cx="22" cy="-2" r="8" fill="#f4d87a"/>
