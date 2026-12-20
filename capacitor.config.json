@@ -5,5 +5,9 @@
   "backgroundColor": "#080D0C",
   "server": {
     "androidScheme": "https"
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#080D0C"
   }
 }

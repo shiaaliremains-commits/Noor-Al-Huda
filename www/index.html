@@ -11,25 +11,27 @@
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <!-- شاشة بدء التشغيل -->
   <div id="splash">
     <div class="splash-ring">
-      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-        <path d="M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25L32 6Z" stroke="#D4AF37" stroke-width="2.2" fill="rgba(8,127,91,0.35)"/>
-        <circle cx="32" cy="32" r="9" stroke="#D4AF37" stroke-width="2" fill="#080D0C"/>
+      <svg width="78" height="78" viewBox="0 0 100 100" fill="none">
+        <rect x="22" y="22" width="56" height="56" rx="6" stroke="#D4AF37" stroke-width="2.6" fill="rgba(8,127,91,0.32)"/>
+        <rect x="22" y="22" width="56" height="56" rx="6" transform="rotate(45 50 50)" stroke="#D4AF37" stroke-width="2.6" fill="rgba(8,127,91,0.32)"/>
+        <circle cx="50" cy="50" r="15" fill="#080D0C" stroke="#f4d87a" stroke-width="2.2"/>
       </svg>
     </div>
     <div class="splash-title">نور الأدعية</div>
     <div class="splash-sub">الأدعية الموثقة · القرآن الكريم · السبحة الإلكترونية</div>
+    <div class="splash-bar"><i></i></div>
   </div>
 
   <main id="app">
-    <!-- الهيدر -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="#D4AF37" stroke-width="1.8"/>
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+            <rect x="24" y="24" width="52" height="52" rx="6" stroke="#D4AF37" stroke-width="5" fill="rgba(8,127,91,0.35)"/>
+            <rect x="24" y="24" width="52" height="52" rx="6" transform="rotate(45 50 50)" stroke="#D4AF37" stroke-width="5" fill="rgba(8,127,91,0.35)"/>
+            <circle cx="50" cy="50" r="12" fill="#080D0C" stroke="#f4d87a" stroke-width="4"/>
           </svg>
         </div>
         <div>
@@ -38,16 +40,16 @@
         </div>
       </div>
       <div style="display:flex;gap:8px">
-        <button class="icon-btn" id="btn-theme" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل الثيم">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <button class="icon-btn" id="btn-theme" title="الوضع الليلي والنهاري" aria-label="تبديل الثيم">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
         </button>
         <button class="icon-btn" data-nav="settings" title="الإعدادات" aria-label="الإعدادات">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- الصفحة الرئيسية -->
+    <!-- الرئيسية -->
     <section id="page-home" class="page active">
       <div class="card verse-card fade-in">
         <div class="date-pill">
@@ -59,10 +61,10 @@
       </div>
 
       <div class="search-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input id="global-search" type="search" placeholder="ابحث في الأدعية والسور والزيارات والأذكار (بدون تشكيل)..." />
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="global-search" type="search" placeholder="ابحث في الأدعية والسور والزيارات والأذكار..." />
       </div>
-      <div id="global-search-results" class="list" style="margin-bottom:14px"></div>
+      <div id="global-search-results" class="list" style="margin-bottom:12px"></div>
 
       <div class="card daily-dua fade-in" id="daily-dua-card">
         <span class="daily-dua-tag">دعاء اليوم</span>
@@ -77,32 +79,38 @@
       <div class="grid" id="home-grid"></div>
     </section>
 
-    <!-- صفحة الأدعية والمكتبة -->
+    <!-- مكتبة الأدعية -->
     <section id="page-duas" class="page">
       <div class="section-head">
         <h2 id="duas-page-title">مكتبة الأدعية</h2>
-        <button class="btn" id="btn-show-last-dua" style="display:none">آخر قراءة</button>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-emerald" id="btn-fetch-quran-duas">جلب أدعية قرآنية</button>
+          <button class="btn btn-sm" id="btn-show-last-dua" style="display:none">آخر قراءة</button>
+        </div>
       </div>
       <div class="search-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input id="dua-search" type="search" placeholder="ابحث باسم الدعاء أو النص أو المصدر أو الإمام..." />
       </div>
       <div class="chips" id="dua-chips"></div>
+      <div id="duas-summary" style="font-size:12px;color:var(--muted);margin:0 4px 10px"></div>
       <div class="list" id="dua-list"></div>
-      <button class="btn btn-gold" id="btn-load-more" style="width:100%;justify-content:center;margin-top:12px;display:none">تحميل المزيد</button>
+      <button class="btn btn-gold" id="btn-load-more" style="width:100%;margin-top:12px;display:none">تحميل المزيد</button>
     </section>
 
-    <!-- صفحة السبحة الإلكترونية -->
+    <!-- السبحة الإلكترونية -->
     <section id="page-tasbih" class="page">
       <div class="section-head">
         <h2>السبحة الإلكترونية</h2>
-        <button class="btn" id="btn-zahra-mode">تسبيح الزهراء (ع)</button>
+        <button class="btn btn-sm" id="btn-zahra-mode">تسبيح الزهراء (ع)</button>
       </div>
+
+      <div class="zahra-pills" id="zahra-pills"></div>
 
       <select id="dhikr-select" class="input-field"></select>
       <div style="display:flex;gap:8px">
         <input id="custom-dhikr" class="input-field" placeholder="اكتب ذكراً مخصصاً..." />
-        <input id="goal-input" class="input-field" type="number" min="1" value="33" style="max-width:100px" title="الهدف" />
+        <input id="goal-input" class="input-field" type="number" min="1" value="33" style="max-width:92px" title="الهدف" />
       </div>
 
       <div class="tasbih-stage" id="tasbih-stage" aria-label="اضغط للتسبيح">
@@ -110,9 +118,9 @@
           <svg id="tasbih-svg" viewBox="0 0 300 300">
             <defs>
               <radialGradient id="beadGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
                 <stop id="beadColorMid" offset="40%" stop-color="#087F5B"/>
-                <stop id="beadColorEdge" offset="100%" stop-color="#05261c"/>
+                <stop id="beadColorEdge" offset="100%" stop-color="#032018"/>
               </radialGradient>
             </defs>
             <circle cx="150" cy="150" r="102" fill="none" stroke="rgba(212,175,55,0.16)" stroke-width="6"/>
@@ -127,147 +135,256 @@
             <div class="tasbih-goal" id="tasbih-goal-label">الهدف: 33</div>
           </div>
         </div>
-        <small style="color:rgba(245,241,232,0.58);margin-top:4px">اضغط في أي مكان داخل الدائرة للتسبيح</small>
+        <small id="tasbih-hint" style="color:rgba(245,241,232,0.62);margin-top:4px">اضغط في أي مكان داخل الدائرة للتسبيح</small>
       </div>
 
       <div class="tasbih-controls">
         <button class="btn" id="btn-tasbih-undo">تراجع</button>
-        <button class="btn" id="btn-tasbih-reset">تصفير</button>
-        <button class="btn" id="btn-tasbih-sound">الصوت: تشغيل</button>
+        <button class="btn" id="btn-tasbih-reset">تصفير الجولة</button>
         <button class="btn" id="btn-tasbih-vibe">الاهتزاز: تشغيل</button>
       </div>
 
       <div class="card">
-        <div style="font-size:13px;color:var(--gold);margin-bottom:6px">شكل ولون السبحة</div>
+        <div style="font-size:12.5px;color:var(--gold);margin-bottom:6px">صوت النقرة عند التسبيح</div>
+        <select id="tasbih-sound-type" class="input-field">
+          <option value="agate">نقرة حبات العقيق</option>
+          <option value="pearl">نقرة اللؤلؤ</option>
+          <option value="soft">تسبيح هادئ</option>
+          <option value="off">صامت</option>
+        </select>
+
+        <div style="font-size:12.5px;color:var(--gold);margin:8px 0 6px">شكل ولون السبحة</div>
         <div class="swatch-row" id="bead-swatches"></div>
+
         <div class="stats-grid">
-          <div class="stat-box"><b id="stat-today">0</b><small>تسبيحات اليوم</small></div>
-          <div class="stat-box"><b id="stat-week">0</b><small>آخر 7 أيام</small></div>
+          <div class="stat-box"><b id="stat-rounds">0</b><small>الجولات</small></div>
+          <div class="stat-box"><b id="stat-today">0</b><small>اليوم</small></div>
+          <div class="stat-box"><b id="stat-week">0</b><small>الأسبوع</small></div>
           <div class="stat-box"><b id="stat-total">0</b><small>الإجمالي</small></div>
         </div>
         <div class="bar-chart" id="tasbih-chart"></div>
       </div>
     </section>
 
-    <!-- صفحة القرآن الكريم -->
+    <!-- الأدعية الصوتية والمشغل -->
+    <section id="page-audio" class="page">
+      <div class="section-head">
+        <h2>المشغل الصوتي للأدعية والقرآن</h2>
+      </div>
+      <div class="card player-card">
+        <div style="text-align:center">
+          <div id="ap-title" style="font-size:17px;font-weight:700;color:var(--gold)">اختر مقطعاً أو تلاوة</div>
+          <div id="ap-meta" style="font-size:12px;color:var(--muted);margin-top:4px">—</div>
+        </div>
+        <input id="ap-seek" type="range" min="0" max="100" value="0" />
+        <div class="player-time"><span id="ap-cur">00:00</span><span id="ap-dur">00:00</span></div>
+        <div class="player-controls">
+          <button class="btn btn-sm" id="ap-back15">-15ث</button>
+          <button class="player-play" id="ap-play" aria-label="تشغيل/إيقاف">▶</button>
+          <button class="btn btn-sm" id="ap-fwd15">+15ث</button>
+          <button class="btn btn-sm" id="ap-repeat">تكرار: لا</button>
+          <select id="ap-speed" class="btn btn-sm" style="width:auto">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-sm btn-emerald" id="ap-cache">حفظ للاستماع بدون إنترنت</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="margin:0 0 8px;color:var(--gold)">إضافة مقطع دعاء/زيارة/مناجاة صوتي</h4>
+        <input id="ap-add-title" class="input-field" placeholder="عنوان الدعاء أو الزيارة" />
+        <input id="ap-add-reciter" class="input-field" placeholder="اسم القارئ والمصدر" />
+        <input id="ap-add-url" class="input-field" placeholder="رابط ملف صوتي MP3 مباشر (اختياري)" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-gold" id="ap-add-url-btn">إضافة الرابط</button>
+          <button class="btn" id="ap-add-file-btn">اختيار ملف صوتي من الجهاز</button>
+          <input id="ap-add-file" type="file" accept="audio/*" style="display:none" />
+        </div>
+      </div>
+
+      <div class="section-head"><h2>المقاطع المحفوظة وتلاوات مختارة</h2></div>
+      <div class="list" id="ap-playlist"></div>
+    </section>
+
+    <!-- تعليم القرآن الكريم -->
+    <section id="page-academy" class="page">
+      <div class="section-head">
+        <h2>تعليم القرآن الكريم</h2>
+        <small id="ac-progress-label" style="color:var(--gold)">0%</small>
+      </div>
+      <div class="progress-bar"><i id="ac-progress-fill" style="width:0%"></i></div>
+      <div class="chips" id="ac-tabs">
+        <button class="chip active" data-ac="letters">الحروف العربية</button>
+        <button class="chip" data-ac="harakat">الحركات والتنوين</button>
+        <button class="chip" data-ac="words">قراءة الكلمات</button>
+        <button class="chip" data-ac="makharij">مخارج الحروف</button>
+        <button class="chip" data-ac="tajweed">أحكام التجويد</button>
+        <button class="chip" data-ac="practice">التلاوة والتكرار</button>
+      </div>
+      <div id="ac-content"></div>
+    </section>
+
+    <!-- القرآن الكريم -->
     <section id="page-quran" class="page">
       <div class="section-head">
         <h2>القرآن الكريم</h2>
-        <button class="btn" id="btn-quran-resume" style="display:none">متابعة القراءة</button>
+        <button class="btn btn-sm" id="btn-quran-resume" style="display:none">متابعة القراءة</button>
       </div>
       <div id="quran-index-view">
         <div class="search-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
           <input id="surah-search" type="search" placeholder="ابحث عن اسم السورة أو رقمها..." />
         </div>
         <div class="list" id="surah-list"></div>
       </div>
 
       <div id="quran-reader-view" style="display:none">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-          <button class="btn" id="btn-quran-back">السور</button>
-          <select id="reciter-select" class="input-field" style="flex:1;margin:0;min-width:160px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <button class="btn btn-sm" id="btn-quran-back">السور</button>
+          <select id="reciter-select" class="input-field" style="flex:1;margin:0;min-width:140px;padding:7px 10px">
             <option value="ar.alafasy">مشاري العفاسي</option>
             <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
             <option value="ar.husary">محمود خليل الحصري</option>
             <option value="ar.minshawi">محمد صديق المنشاوي</option>
           </select>
-          <button class="btn btn-emerald" id="btn-play-surah">تشغيل</button>
-          <button class="btn" id="btn-toggle-tafsir">التفسير</button>
+          <button class="btn btn-sm btn-emerald" id="btn-play-surah">تشغيل السورة</button>
+          <button class="btn btn-sm" id="btn-toggle-tafsir">التفسير</button>
         </div>
         <div class="card" style="text-align:center;margin-bottom:10px">
           <h3 id="reader-surah-name" style="margin:0;color:var(--gold);font-family:var(--font-quran);font-size:28px"></h3>
           <small id="reader-surah-meta" style="color:var(--muted)"></small>
-          <div style="margin-top:8px">
-            <audio id="quran-audio" controls style="width:100%;height:36px;display:none"></audio>
-          </div>
+          <audio id="quran-audio" controls style="width:100%;height:38px;display:none;margin-top:8px"></audio>
         </div>
         <div class="card" id="ayahs-container"></div>
       </div>
     </section>
 
-    <!-- صفحة المزيد: المفضلة / السجل / التقويم -->
+    <!-- المزيد -->
     <section id="page-more" class="page">
       <div class="chips" id="more-tabs">
         <button class="chip active" data-more="favs">المفضلة والمجموعات</button>
         <button class="chip" data-more="calendar">التقويم والمناسبات</button>
         <button class="chip" data-more="history">سجل القراءة</button>
+        <button class="chip" data-more="about">حول التطبيق</button>
+        <button class="chip" data-more="sources">المصادر</button>
+        <button class="chip" data-more="privacy">الخصوصية</button>
       </div>
       <div id="more-favs"></div>
       <div id="more-calendar" style="display:none"></div>
       <div id="more-history" style="display:none"></div>
+      <div id="more-about" style="display:none"></div>
+      <div id="more-sources" style="display:none"></div>
+      <div id="more-privacy" style="display:none"></div>
     </section>
 
-    <!-- صفحة الإعدادات -->
+    <!-- الإعدادات -->
     <section id="page-settings" class="page">
       <div class="section-head"><h2>الإعدادات وقاعدة البيانات</h2></div>
       <div class="card" style="margin-bottom:12px">
-        <label>الخط العربي</label>
+        <label style="font-size:13px;color:var(--gold)">الخط العربي</label>
         <select id="set-font" class="input-field">
           <option value="'Cairo', sans-serif">Cairo</option>
           <option value="'Tajawal', sans-serif">Tajawal</option>
           <option value="'Amiri', serif">Amiri</option>
         </select>
-        <label>حجم خط القراءة (<span id="set-size-val">20</span>px)</label>
-        <input id="set-size" type="range" min="16" max="34" value="20" style="width:100%;margin-bottom:10px" />
-        <label>اللون الأساسي</label>
-        <div style="display:flex;gap:8px;margin-bottom:12px">
-          <button class="btn" data-accent="#087F5B">زمردي</button>
-          <button class="btn" data-accent="#0f6b8c">فيروزي</button>
-          <button class="btn" data-accent="#7c3aed">بنفسجي</button>
-          <button class="btn" data-accent="#8b1e2d">عقيقي</button>
+        <label style="font-size:13px;color:var(--gold)">حجم خط القراءة (<span id="set-size-val">20</span>px)</label>
+        <input id="set-size" type="range" min="16" max="34" value="20" />
+        <label style="font-size:13px;color:var(--gold)">اللون الأساسي</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px">
+          <button class="btn btn-sm" data-accent="#087F5B">زمردي</button>
+          <button class="btn btn-sm" data-accent="#0f6b8c">فيروزي</button>
+          <button class="btn btn-sm" data-accent="#7c3aed">بنفسجي</button>
+          <button class="btn btn-sm" data-accent="#8b1e2d">عقيقي</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" id="btn-toggle-anim">الأنيميشن: تشغيل</button>
-          <button class="btn" id="btn-enable-notif">تفعيل إشعارات التذكير</button>
+
+        <label style="font-size:13px;color:var(--gold)">مستوى صوت المؤثرات (<span id="set-vol-val">75</span>%)</label>
+        <input id="set-vol" type="range" min="0" max="100" value="75" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <button class="btn btn-sm" id="btn-toggle-sfx">المؤثرات الصوتية: تشغيل</button>
+          <button class="btn btn-sm" id="btn-toggle-anim">الأنيميشن: تشغيل</button>
+          <button class="btn btn-sm" id="btn-enable-notif">تفعيل الإشعارات</button>
         </div>
       </div>
 
       <div class="card" style="margin-bottom:12px">
-        <h4 style="margin:0 0 8px;color:var(--gold)">استيراد مكتبة أدعية موثقة (5000+ دعاء JSON)</h4>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:0">اختر ملف JSON يحتوي على عناصر بصيغة: <code>title, text, source, attribution, category, section</code>. يمنع التطبيق التكرار تلقائياً ويحفظها للعمل دون إنترنت.</p>
-        <input type="file" id="import-duas-file" accept=".json" class="input-field" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn btn-gold" id="btn-export-backup">نسخ احتياطي للمفضلة</button>
+        <h4 style="margin:0 0 8px;color:var(--gold)">إدارة وتوسعة مكتبة الأدعية (5000+ دعاء)</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:0;line-height:1.7">
+          يعرض التطبيق العدد الحقيقي فقط بدون أي أرقام أو نصوص وهمية. يمكنك جلب أدعية قرآنية موثقة مباشرة أو استيراد ملفات JSON موثقة بصيغة
+          <code>title, text, source, attribution, category, section, license</code>
+          مع منع التكرار تلقائياً.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn btn-emerald" id="btn-settings-fetch-quran">جلب أدعية القرآن الموثقة</button>
+          <button class="btn btn-gold" id="btn-import-duas-trigger">استيراد ملف أدعية JSON</button>
+          <input type="file" id="import-duas-file" accept=".json" style="display:none" />
+        </div>
+        <div id="settings-db-info" style="font-size:12px;color:var(--gold);margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btn-export-backup">نسخ احتياطي للمفضلة والإعدادات</button>
           <button class="btn" id="btn-import-backup-trigger">استعادة النسخة</button>
           <input type="file" id="import-backup-file" accept=".json" style="display:none" />
         </div>
       </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 8px;color:var(--gold)">التذكيرات</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label style="font-size:12.5px;flex:1">أذكار الصباح<input id="rem-morning" type="time" value="06:30" class="input-field"/></label>
+          <label style="font-size:12.5px;flex:1">أذكار المساء<input id="rem-evening" type="time" value="17:30" class="input-field"/></label>
+        </div>
+        <button class="btn btn-sm btn-gold" id="btn-save-rem">حفظ أوقات التذكير</button>
+      </div>
     </section>
   </main>
+
+  <!-- مشغل صوتي مصغّر -->
+  <div class="mini-player" id="mini-player">
+    <div style="flex:1;min-width:0;cursor:pointer" id="mp-open">
+      <div id="mp-title" style="font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      <div id="mp-sub" style="font-size:10.5px;color:var(--muted)"></div>
+    </div>
+    <button class="btn btn-sm btn-gold" id="mp-toggle">⏸</button>
+    <button class="btn btn-sm" id="mp-close">✕</button>
+  </div>
 
   <!-- شريط التنقل السفلي العائم -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button class="nav-item active" data-nav="home">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
       <span>الرئيسية</span>
     </button>
     <button class="nav-item" data-nav="duas">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
       <span>الأدعية</span>
     </button>
     <button class="nav-item nav-center" data-nav="tasbih">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.4" fill="currentColor"/><circle cx="20" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="20" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/></svg>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/></svg>
       <span>السبحة</span>
     </button>
     <button class="nav-item" data-nav="quran">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg>
       <span>القرآن</span>
     </button>
     <button class="nav-item" data-nav="more">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
       <span>المزيد</span>
     </button>
   </nav>
 
-  <!-- عارض الدعاء / الزيارة -->
+  <!-- عارض الدعاء -->
   <div class="modal" id="dua-modal">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <h3 id="m-title" style="margin:0;color:var(--gold)"></h3>
         <button class="icon-btn" id="m-close" aria-label="إغلاق">✕</button>
       </div>
-      <div id="m-meta" style="font-size:12px;color:var(--muted);margin-top:6px"></div>
+      <div id="m-meta" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6"></div>
       <div class="modal-text" id="m-text"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-gold" id="m-fav">مفضلة</button>
@@ -279,6 +396,8 @@
     </div>
   </div>
 
+  <audio id="ap-audio" preload="metadata" style="display:none"></audio>
+  <audio id="practice-audio" preload="metadata" style="display:none"></audio>
   <div class="toast" id="toast"></div>
   <script src="./js/app.js"></script>
 </body>

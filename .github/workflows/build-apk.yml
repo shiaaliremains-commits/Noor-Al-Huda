@@ -26,15 +26,63 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Install SVG converter
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
       - name: Install dependencies
         run: npm install
 
-      - name: Ensure Android platform exists
+      - name: Prepare Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Generate App Icons and System Bar Theme
+        run: |
+          RES="android/app/src/main/res"
+          for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            IFS=':' read -r d sz fsz <<< "$pair"
+            mkdir -p "$RES/mipmap-$d"
+            rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher.png"
+            rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher_round.png"
+            rsvg-convert -w "$fsz" -h "$fsz" resources/icon-foreground.svg -o "$RES/mipmap-$d/ic_launcher_foreground.png"
+          done
+          mkdir -p "$RES/values"
+          cat <<'XML' > "$RES/values/ic_launcher_background.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#080D0C</color>
+</resources>
+          XML
+          cat <<'XML' > "$RES/values/styles.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#087F5B</item>
+        <item name="colorPrimaryDark">#080D0C</item>
+        <item name="colorAccent">#D4AF37</item>
+        <item name="android:windowBackground">#080D0C</item>
+        <item name="android:statusBarColor">#080D0C</item>
+        <item name="android:navigationBarColor">#080D0C</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">#080D0C</item>
+        <item name="android:statusBarColor">#080D0C</item>
+        <item name="android:navigationBarColor">#080D0C</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">#080D0C</item>
+        <item name="android:statusBarColor">#080D0C</item>
+        <item name="android:navigationBarColor">#080D0C</item>
+    </style>
+</resources>
+          XML
 
       - name: Build Debug APK
         working-directory: android
