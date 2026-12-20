@@ -53,8 +53,8 @@
   // ===== Sound FX Engine (صامت تلقائياً أثناء التلاوة والصوتيات) =====
   let audioCtx = null;
   function isMediaPlaying() {
-    const q = $('quran-audio'), a = $('ap-audio'), p = $('practice-audio');
-    return (q && !q.paused) || (a && !a.paused) || (p && !p.paused);
+    const q = $('quran-audio'), a = $('ap-audio'), p = $('practice-audio'), d = $('dua-tts-audio');
+    return (q && !q.paused) || (a && !a.paused) || (p && !p.paused) || (d && !d.paused);
   }
   function getCtx() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -189,20 +189,29 @@
   ];
 
   function applySettings() {
-    document.body.classList.toggle('light-theme', settings.theme === 'light');
+    const isLight = settings.theme === 'light';
+    document.body.classList.toggle('light-theme', isLight);
     document.body.classList.toggle('no-anim', !settings.anim);
     document.documentElement.style.setProperty('--emerald', settings.accent);
     document.documentElement.style.setProperty('--font-main', settings.font);
-    document.documentElement.style.setProperty('--read-size', settings.size + 'px');
-    $('set-font').value = settings.font;
-    $('set-size').value = settings.size;
-    $('set-size-val').textContent = settings.size;
-    $('set-vol').value = Math.round(settings.sfxVol * 100);
-    $('set-vol-val').textContent = Math.round(settings.sfxVol * 100);
-    $('btn-toggle-sfx').textContent = 'المؤثرات الصوتية: ' + (settings.sfx ? 'تشغيل' : 'إيقاف');
-    $('btn-toggle-anim').textContent = 'الأنيميشن: ' + (settings.anim ? 'تشغيل' : 'إيقاف');
-    $('rem-morning').value = settings.remMorning || '06:30';
-    $('rem-evening').value = settings.remEvening || '17:30';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#F6F1E5' : '#080D0C');
+    const btnTheme = $('btn-theme');
+    if (btnTheme) {
+      btnTheme.innerHTML = isLight
+        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>'
+        : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"/></svg>';
+      btnTheme.title = isLight ? 'التحويل إلى الوضع الليلي' : 'التحويل إلى الوضع الصباحي';
+    }
+    $('btn-mode-dark')?.classList.toggle('active', !isLight);
+    $('btn-mode-light')?.classList.toggle('active', isLight);
+    if ($('set-font')) $('set-font').value = settings.font;
+    if ($('set-vol')) $('set-vol').value = Math.round(settings.sfxVol * 100);
+    if ($('set-vol-val')) $('set-vol-val').textContent = Math.round(settings.sfxVol * 100);
+    if ($('btn-toggle-sfx')) $('btn-toggle-sfx').textContent = 'المؤثرات الصوتية: ' + (settings.sfx ? 'تشغيل' : 'إيقاف');
+    if ($('btn-toggle-anim')) $('btn-toggle-anim').textContent = 'الأنيميشن: ' + (settings.anim ? 'تشغيل' : 'إيقاف');
+    if ($('rem-morning')) $('rem-morning').value = settings.remMorning || '06:30';
+    if ($('rem-evening')) $('rem-evening').value = settings.remEvening || '17:30';
   }
 
   function navigate(pageId) {
@@ -1068,7 +1077,8 @@
   function initSettings() {
     $('btn-theme').onclick = () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; store.set('nur_settings', settings); applySettings(); SFX.play('ui'); };
     $('set-font').onchange = e => { settings.font = e.target.value; store.set('nur_settings', settings); applySettings(); };
-    $('set-size').oninput = e => { settings.size = Number(e.target.value); store.set('nur_settings', settings); applySettings(); };
+    $('btn-mode-dark')?.addEventListener('click', () => { settings.theme = 'dark'; store.set('nur_settings', settings); applySettings(); SFX.play('ui'); });
+    $('btn-mode-light')?.addEventListener('click', () => { settings.theme = 'light'; store.set('nur_settings', settings); applySettings(); SFX.play('ui'); });
     $('set-vol').oninput = e => { settings.sfxVol = Number(e.target.value) / 100; store.set('nur_settings', settings); applySettings(); };
     document.querySelectorAll('[data-accent]').forEach(b => b.onclick = () => { settings.accent = b.dataset.accent; store.set('nur_settings', settings); applySettings(); SFX.play('ui'); });
     $('btn-toggle-sfx').onclick = () => { settings.sfx = !settings.sfx; store.set('nur_settings', settings); applySettings(); if (settings.sfx) SFX.play('ui'); };
@@ -1148,8 +1158,7 @@
       if (navigator.share) navigator.share({ title: activeDua.title, text: txt }).catch(() => {});
       else { navigator.clipboard?.writeText(txt); toast('تم النسخ للمشاركة'); }
     };
-    $('m-plus').onclick = () => { settings.size = Math.min(34, settings.size + 2); store.set('nur_settings', settings); applySettings(); };
-    $('m-minus').onclick = () => { settings.size = Math.max(16, settings.size - 2); store.set('nur_settings', settings); applySettings(); };
+    
 
     $('btn-quran-back').onclick = () => { $('quran-reader-view').style.display = 'none'; $('quran-index-view').style.display = 'block'; $('quran-audio').pause(); };
     $('btn-quran-resume').onclick = () => { const n = store.get('nur_last_surah', null); if (n) openSurah(n); };

@@ -718,3 +718,277 @@ body.light-theme .lux-option {
   border-color: var(--gold-bright);
   box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
 }
+
+/* V5_PRONUNCIATION_TYPO_THEMES */
+/* أحجام خطوط متناسقة وثابتة تتكيف تلقائياً مع حجم خط الهاتف */
+html { font-size: 100% !important; }
+body { font-size: 0.96rem; line-height: 1.55; }
+.brand h1 { font-size: clamp(1.05rem, 1.12rem, 1.25rem); }
+.brand small { font-size: 0.72rem; }
+.section-head h2 { font-size: clamp(0.98rem, 1.04rem, 1.15rem); }
+.verse-text { font-size: clamp(1.3rem, 1.45rem, 1.6rem); }
+.daily-dua p { font-size: clamp(1.08rem, 1.16rem, 1.28rem); }
+.tile span { font-size: clamp(0.78rem, 0.82rem, 0.9rem); }
+.list-item h4 { font-size: clamp(0.88rem, 0.93rem, 1.02rem); }
+.list-item p { font-size: 0.76rem; }
+.modal-text, .ayah-text { font-size: clamp(1.24rem, 1.34rem, 1.48rem) !important; line-height: 2.15 !important; }
+.ayah-tafsir { font-size: 0.85rem; }
+.tasbih-dhikr-label { font-size: clamp(0.95rem, 1.05rem, 1.15rem); }
+.tasbih-count { font-size: clamp(2.9rem, 3.4rem, 3.8rem); }
+
+/* زر تبديل الليلي والصباحي */
+.theme-switch-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+.theme-opt {
+  justify-content: center;
+  padding: 10px;
+}
+.theme-opt.active {
+  background: var(--gold) !important;
+  color: #080D0C !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+}
+
+/* تحسين الوضع الليلي */
+body:not(.light-theme) {
+  --muted: rgba(245, 241, 232, 0.76);
+  --border: rgba(212, 175, 55, 0.28);
+}
+body:not(.light-theme) .card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+body:not(.light-theme) .topbar {
+  background: linear-gradient(to bottom, rgba(8, 13, 12, 0.94), rgba(8, 13, 12, 0.65) 85%, transparent);
+}
+
+/* تحسين الوضع الصباحي (عاجي زمردي فاخر بتباين عالٍ) */
+body.light-theme {
+  --bg: #F6F1E5;
+  --bg-2: #EAE1CE;
+  --card: rgba(255, 253, 248, 0.96);
+  --card-solid: #FFFCF5;
+  --gold: #9E7714;
+  --gold-bright: #C69B2B;
+  --gold-soft: rgba(158, 119, 20, 0.16);
+  --text: #102820;
+  --muted: rgba(16, 40, 32, 0.72);
+  --border: rgba(158, 119, 20, 0.32);
+  --nav-bg: rgba(252, 249, 241, 0.94);
+}
+body.light-theme::before {
+  background-image:
+    radial-gradient(circle at 18% 10%, rgba(8, 127, 91, 0.11), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(198, 155, 43, 0.16), transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%239E7714' stroke-opacity='0.095' stroke-width='0.9'%3E%3Cpath d='M45 6L56 34L84 45L56 56L45 84L34 56L6 45L34 34Z'/%3E%3Ccircle cx='45' cy='45' r='16'/%3E%3C/g%3E%3C/svg%3E");
+}
+body.light-theme .card {
+  box-shadow: 0 8px 24px rgba(16, 40, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+body.light-theme .topbar {
+  background: linear-gradient(to bottom, rgba(246, 241, 229, 0.96), rgba(246, 241, 229, 0.72) 85%, transparent);
+}
+body.light-theme .verse-card {
+  background: linear-gradient(145deg, #11362a, #0b241c) !important;
+  border-color: rgba(198, 155, 43, 0.65) !important;
+  box-shadow: 0 12px 28px rgba(16, 40, 32, 0.22);
+}
+body.light-theme .verse-card .verse-ref { color: #f4d87a !important; }
+body.light-theme .verse-card .date-pill { color: #f4d87a !important; }
+body.light-theme .daily-dua-tag,
+body.light-theme .chip.active,
+body.light-theme .btn-gold,
+body.light-theme .theme-opt.active {
+  background: linear-gradient(135deg, #D4AF37, #b3891c) !important;
+  color: #080D0C !important;
+}
+body.light-theme .tile {
+  background: linear-gradient(180deg, #fffdf8, #f7f1e3);
+  box-shadow: 0 6px 18px rgba(16, 40, 32, 0.07);
+}
+body.light-theme .tile-icon {
+  background: linear-gradient(145deg, rgba(8, 127, 91, 0.16), rgba(198, 155, 43, 0.18));
+  border-color: rgba(158, 119, 20, 0.34);
+  color: #0b4a36;
+  box-shadow: 0 4px 10px rgba(16, 40, 32, 0.08);
+}
+body.light-theme .tasbih-stage {
+  background: radial-gradient(circle at center, #ffffff, #ece4d2) !important;
+  border-color: rgba(158, 119, 20, 0.45) !important;
+  box-shadow: 0 10px 26px rgba(16, 40, 32, 0.1);
+}
+body.light-theme .tasbih-count {
+  color: #102820 !important;
+  text-shadow: none !important;
+}
+body.light-theme .tasbih-goal,
+body.light-theme #tasbih-hint {
+  color: rgba(16, 40, 32, 0.72) !important;
+}
+body.light-theme .player-card {
+  background: linear-gradient(155deg, #fffdf8, #eee5d2) !important;
+  border-color: rgba(158, 119, 20, 0.42) !important;
+}
+body.light-theme .mini-player {
+  background: rgba(255, 252, 245, 0.97) !important;
+  box-shadow: 0 8px 24px rgba(16, 40, 32, 0.16);
+}
+body.light-theme .bottom-nav {
+  border-color: rgba(158, 119, 20, 0.38);
+  box-shadow: 0 10px 28px rgba(16, 40, 32, 0.14);
+}
+body.light-theme .nav-center {
+  background: linear-gradient(145deg, #e5c458, #b0891e) !important;
+  border-color: #F6F1E5 !important;
+  box-shadow: 0 8px 22px rgba(158, 119, 20, 0.38);
+}
+body.light-theme .skeleton {
+  background: linear-gradient(90deg, #eae2d0 25%, #f7f2e7 50%, #eae2d0 75%);
+  background-size: 200% 100%;
+}
+body.light-theme .lux-option {
+  color: #102820;
+  border-color: rgba(158, 119, 20, 0.22);
+}
+body.light-theme .lux-option.selected {
+  background: linear-gradient(135deg, rgba(8, 127, 91, 0.16), rgba(212, 175, 55, 0.2));
+}
+body.light-theme .input-field,
+body.light-theme select.input-field {
+  background: #ffffff;
+  color: #102820;
+}
+body.light-theme #splash {
+  background: radial-gradient(circle at center, #fffdf8 0%, #efe7d5 100%);
+}
+body.light-theme .splash-title { color: #102820; text-shadow: none; }
+body.light-theme .splash-sub { color: rgba(16, 40, 32, 0.7); }
+
+/* شريط ووضع نطق الكلمة والجملة داخل قارئ الأدعية */
+.dr-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(8, 13, 12, 0.34);
+  border: 1px solid var(--border);
+}
+body.light-theme .dr-toolbar {
+  background: rgba(16, 40, 32, 0.05);
+}
+.dr-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.dr-mode-btn {
+  padding: 7px 6px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, transform 0.12s;
+}
+.dr-mode-btn:active { transform: scale(0.95); }
+.dr-mode-btn.active {
+  background: linear-gradient(135deg, #D4AF37, #b3891c);
+  color: #080D0C;
+  border-color: #D4AF37;
+}
+.dr-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dr-hint {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  background: var(--gold-soft);
+  text-align: center;
+}
+.dr-word-mode {
+  text-align: right !important;
+  line-height: 2.35 !important;
+}
+.dr-word {
+  display: inline-block;
+  margin: 3px 2px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(8, 127, 91, 0.14);
+  color: var(--text);
+  font-family: var(--font-quran);
+  font-size: clamp(1.22rem, 1.32rem, 1.44rem);
+  line-height: 1.75;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.16s, border-color 0.16s;
+}
+body.light-theme .dr-word {
+  background: rgba(8, 127, 91, 0.08);
+}
+.dr-word:active { transform: scale(0.94); }
+.dr-word.is-speaking {
+  background: linear-gradient(135deg, #D4AF37, #b3891c) !important;
+  color: #080D0C !important;
+  border-color: #f4d87a !important;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+  transform: scale(1.06);
+}
+.dr-sym, .dr-ayah-sep {
+  color: var(--gold);
+  font-size: 0.9em;
+}
+.dr-sent-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right !important;
+}
+.dr-sentence {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(8, 127, 91, 0.11);
+  color: var(--text);
+  font-family: var(--font-quran);
+  font-size: clamp(1.2rem, 1.3rem, 1.42rem);
+  line-height: 1.95;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+body.light-theme .dr-sentence {
+  background: rgba(8, 127, 91, 0.06);
+}
+.dr-sentence:active { transform: scale(0.985); }
+.dr-sentence.is-speaking {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(8, 127, 91, 0.34), rgba(212, 175, 55, 0.22));
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.24);
+}
+.dr-sent-ico {
+  font-size: 0.95rem;
+  flex: 0 0 auto;
+  margin-top: 6px;
+}
+.dr-sent-txt { flex: 1; }

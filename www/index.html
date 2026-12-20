@@ -287,14 +287,17 @@
     <section id="page-settings" class="page">
       <div class="section-head"><h2>الإعدادات وقاعدة البيانات</h2></div>
       <div class="card" style="margin-bottom:12px">
-        <label style="font-size:13px;color:var(--gold)">الخط العربي</label>
+        <label style="font-size:0.85rem;color:var(--gold)">المظهر</label>
+        <div class="theme-switch-row">
+          <button type="button" class="btn theme-opt" id="btn-mode-dark">الوضع الليلي</button>
+          <button type="button" class="btn theme-opt" id="btn-mode-light">الوضع الصباحي</button>
+        </div>
+        <label style="font-size:0.85rem;color:var(--gold)">الخط العربي</label>
         <select id="set-font" class="input-field">
           <option value="'Cairo', sans-serif">Cairo</option>
           <option value="'Tajawal', sans-serif">Tajawal</option>
           <option value="'Amiri', serif">Amiri</option>
         </select>
-        <label style="font-size:13px;color:var(--gold)">حجم خط القراءة (<span id="set-size-val">20</span>px)</label>
-        <input id="set-size" type="range" min="16" max="34" value="20" />
         <label style="font-size:13px;color:var(--gold)">اللون الأساسي</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px">
           <button class="btn btn-sm" data-accent="#087F5B">زمردي</button>
@@ -390,16 +393,16 @@
         <button class="btn btn-gold" id="m-fav">مفضلة</button>
         <button class="btn" id="m-copy">نسخ</button>
         <button class="btn" id="m-share">مشاركة</button>
-        <button class="btn" id="m-plus">A+</button>
-        <button class="btn" id="m-minus">A-</button>
       </div>
     </div>
   </div>
 
   <audio id="ap-audio" preload="metadata" style="display:none"></audio>
   <audio id="practice-audio" preload="metadata" style="display:none"></audio>
+  <audio id="dua-tts-audio" preload="none" style="display:none"></audio>
   <div class="toast" id="toast"></div>
   <script src="./js/app.js"></script>
   <script src="./js/lux-select.js"></script>
+  <script src="./js/dua-reader.js"></script>
 </body>
 </html>

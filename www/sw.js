@@ -1,5 +1,5 @@
-const CACHE = 'nur-al-adiah-v4';
-const ASSETS = ['./', './index.html', './css/style.css', './js/app.js', './js/lux-select.js', './data/duas.json', './manifest.json'];
+const CACHE = 'nur-al-adiah-v5';
+const ASSETS = ['./', './index.html', './css/style.css', './js/app.js', './js/lux-select.js', './js/dua-reader.js', './data/duas.json', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
