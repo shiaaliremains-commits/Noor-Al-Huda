@@ -600,10 +600,10 @@
       sw.appendChild(b);
     });
 
-    $('tasbih-stage').addEventListener('pointerdown', e => {
-      e.preventDefault();
-      handleTasbihTap();
-    });
+    let _tx = 0, _ty = 0, _tmoved = false;
+    $('tasbih-stage').addEventListener('pointerdown', e => { _tx = e.clientX; _ty = e.clientY; _tmoved = false; });
+    $('tasbih-stage').addEventListener('pointermove', e => { if (Math.hypot(e.clientX - _tx, e.clientY - _ty) > 12) _tmoved = true; });
+    $('tasbih-stage').addEventListener('pointerup', () => { if (!_tmoved) handleTasbihTap(); });
     $('btn-tasbih-undo').onclick = () => {
       if (tasbih.count > 0) {
         tasbih.count--;
@@ -1178,6 +1178,14 @@
     refreshDailyDua(); renderDuaChips(); applyDuaFilters();
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const _logoTest = new Image();
+    _logoTest.onload = () => {
+      document.querySelectorAll('.splash-ring, .brand-logo').forEach(el => {
+        el.classList.add('has-img');
+        el.innerHTML = '<img src="./img/app-logo.png" alt="نور الأدعية" class="custom-logo-img" />';
+      });
+    };
+    _logoTest.src = './img/app-logo.png';
     setTimeout(() => $('splash').classList.add('hide'), 850);
   }
 

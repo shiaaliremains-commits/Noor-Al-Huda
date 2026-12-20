@@ -1,6 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 
+const rawBg = (process.argv[2] || '#FFFFFF').trim();
+const bgColor = /^#[0-9A-Fa-f]{6}$/.test(rawBg) ? rawBg : '#FFFFFF';
+
 const res = path.join('android', 'app', 'src', 'main', 'res');
 const valuesDir = path.join(res, 'values');
 const adaptiveDir = path.join(res, 'mipmap-anydpi-v26');
@@ -10,7 +13,7 @@ fs.mkdirSync(adaptiveDir, { recursive: true });
 
 fs.writeFileSync(
   path.join(valuesDir, 'ic_launcher_background.xml'),
-  '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="ic_launcher_background">#080D0C</color>\n</resources>\n',
+  `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="ic_launcher_background">${bgColor}</color>\n</resources>\n`,
   'utf8'
 );
 
@@ -51,4 +54,4 @@ const stylesXml =
   '</resources>\n';
 fs.writeFileSync(path.join(valuesDir, 'styles.xml'), stylesXml, 'utf8');
 
-console.log('Android resources patched cleanly.');
+console.log('Android resources patched with icon bg:', bgColor);

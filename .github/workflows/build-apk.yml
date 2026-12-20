@@ -26,8 +26,8 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install SVG converter
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+      - name: Install image tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick librsvg2-bin
 
       - name: Install dependencies
         run: npm install
@@ -42,14 +42,32 @@ jobs:
       - name: Generate App Icons and Theme
         run: |
           RES="android/app/src/main/res"
-          for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
-            IFS=':' read -r d sz fsz <<< "$pair"
-            mkdir -p "$RES/mipmap-$d"
-            rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher.png"
-            rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher_round.png"
-            rsvg-convert -w "$fsz" -h "$fsz" resources/icon-foreground.svg -o "$RES/mipmap-$d/ic_launcher_foreground.png"
-          done
-          node scripts/patch-android.js
+          BG_HEX="#080D0C"
+          if [ -f "resources/icon.png" ]; then
+            RAW_HEX=$(convert resources/icon.png -alpha remove -alpha off -format "%[hex:p{4,4}]" info: 2>/dev/null | head -c 6 || true)
+            if [[ "$RAW_HEX" =~ ^[0-9A-Fa-f]{6}$ ]]; then
+              BG_HEX="#${RAW_HEX}"
+            else
+              BG_HEX="#FFFFFF"
+            fi
+            for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+              IFS=':' read -r d sz fsz <<< "$pair"
+              mkdir -p "$RES/mipmap-$d"
+              FG_INNER=$(( fsz * 70 / 100 ))
+              convert resources/icon.png -auto-orient -resize "${sz}x${sz}" -gravity center -background "$BG_HEX" -extent "${sz}x${sz}" "$RES/mipmap-$d/ic_launcher.png"
+              convert resources/icon.png -auto-orient -resize "${sz}x${sz}" -gravity center -background "$BG_HEX" -extent "${sz}x${sz}" "$RES/mipmap-$d/ic_launcher_round.png"
+              convert resources/icon.png -auto-orient -resize "${FG_INNER}x${FG_INNER}" -gravity center -background "$BG_HEX" -extent "${fsz}x${fsz}" "$RES/mipmap-$d/ic_launcher_foreground.png"
+            done
+          else
+            for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+              IFS=':' read -r d sz fsz <<< "$pair"
+              mkdir -p "$RES/mipmap-$d"
+              rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher.png"
+              rsvg-convert -w "$sz" -h "$sz" resources/icon.svg -o "$RES/mipmap-$d/ic_launcher_round.png"
+              rsvg-convert -w "$fsz" -h "$fsz" resources/icon-foreground.svg -o "$RES/mipmap-$d/ic_launcher_foreground.png"
+            done
+          fi
+          node scripts/patch-android.js "$BG_HEX"
 
       - name: Build Debug APK
         working-directory: android
