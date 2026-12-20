@@ -1,0 +1,10 @@
+{
+  "name": "نور الأدعية",
+  "short_name": "نور الأدعية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080D0C",
+  "theme_color": "#080D0C"
+}

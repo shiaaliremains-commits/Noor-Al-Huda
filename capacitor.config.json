@@ -1,0 +1,9 @@
+{
+  "appId": "com.nur.adiah",
+  "appName": "نور الأدعية",
+  "webDir": "www",
+  "backgroundColor": "#080D0C",
+  "server": {
+    "androidScheme": "https"
+  }
+}

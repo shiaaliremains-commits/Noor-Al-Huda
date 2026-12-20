@@ -1,0 +1,16 @@
+{
+  "name": "nur-al-adiah",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق نور الأدعية - الأدعية والقرآن والسبحة الإلكترونية",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "import:duas": "node scripts/import-duas.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}
