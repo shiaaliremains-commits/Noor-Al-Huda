@@ -1,4 +1,4 @@
-const CACHE = 'nur-al-adiah-v5';
+const CACHE = 'nur-al-adiah-v6';
 const ASSETS = ['./', './index.html', './css/style.css', './js/app.js', './js/lux-select.js', './js/dua-reader.js', './data/duas.json', './manifest.json'];
 
 self.addEventListener('install', e => {

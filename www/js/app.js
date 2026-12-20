@@ -53,8 +53,8 @@
   // ===== Sound FX Engine (صامت تلقائياً أثناء التلاوة والصوتيات) =====
   let audioCtx = null;
   function isMediaPlaying() {
-    const q = $('quran-audio'), a = $('ap-audio'), p = $('practice-audio'), d = $('dua-tts-audio');
-    return (q && !q.paused) || (a && !a.paused) || (p && !p.paused) || (d && !d.paused);
+    const q = $('quran-audio'), a = $('ap-audio'), p = $('practice-audio'), d = $('dua-tts-audio'), d2 = $('dua-tts-audio-buf');
+    return (q && !q.paused) || (a && !a.paused) || (p && !p.paused) || (d && !d.paused) || (d2 && !d2.paused);
   }
   function getCtx() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();

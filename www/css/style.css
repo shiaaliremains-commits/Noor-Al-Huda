@@ -992,3 +992,57 @@ body.light-theme .dr-sentence {
   margin-top: 6px;
 }
 .dr-sent-txt { flex: 1; }
+
+/* V6_WORD_GLOW_POLISH */
+.dr-word-mode {
+  text-align: right !important;
+  line-height: 2.3 !important;
+}
+.dr-word {
+  background: rgba(8, 127, 91, 0.08) !important;
+  border-color: rgba(212, 175, 55, 0.18) !important;
+  border-radius: 11px !important;
+  padding: 2px 8px !important;
+  margin: 2px 1.5px !important;
+  transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.2s ease, color 0.15s ease, border-color 0.18s ease !important;
+}
+.dr-word.is-read, .dr-sw.is-read {
+  background: rgba(8, 127, 91, 0.26) !important;
+  border-color: rgba(212, 175, 55, 0.36) !important;
+  border-radius: 8px;
+  color: var(--text);
+}
+.dr-sw {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 9px;
+  transition: background 0.16s ease, color 0.14s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+.dr-sw.is-speaking, .dr-word.is-speaking {
+  background: linear-gradient(135deg, #f4d87a, #D4AF37) !important;
+  color: #080D0C !important;
+  border-color: #f4d87a !important;
+  box-shadow: 0 0 18px rgba(244, 216, 122, 0.72), 0 0 6px rgba(212, 175, 55, 0.88) !important;
+  transform: translateY(-2px) scale(1.06) !important;
+}
+.dr-prefix-wrap {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.22);
+  font-size: 0.96em;
+  opacity: 0.78;
+}
+.dr-prefix-wrap small {
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  color: var(--gold);
+  margin-left: 4px;
+}
+.dr-sw-prefix { opacity: 0.88; }
+body.light-theme .dr-word {
+  background: rgba(8, 127, 91, 0.06) !important;
+  border-color: rgba(158, 119, 20, 0.2) !important;
+}
+body.light-theme .dr-word.is-read, body.light-theme .dr-sw.is-read {
+  background: rgba(8, 127, 91, 0.16) !important;
+}
